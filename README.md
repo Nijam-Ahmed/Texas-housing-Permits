@@ -2,7 +2,7 @@
 
 Can a model using recent permit counts beat the rule “use the same month last year”? Over 132 monthly forecasts from January 2015 through December 2025, log SARIMA reduces RMSE by 32.16% and calendar ARIMA by 33.32%. The simple seasonal rule wins the separate experiment that forecasts all of 2025 in December 2024.
 
-[Read the paper](paper/Texas_Permits_Reviewed.pdf) · [Open the dashboard source](dashboard/index.qmd)
+[Read the paper](paper/Texas_Permits_Reviewed.pdf) · [Open the dashboard source](https://nijam-ahmed.github.io/Texas-housing-Permits/)
 
 ## Reproduce the results
 
