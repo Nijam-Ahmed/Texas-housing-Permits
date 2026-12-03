@@ -1,4 +1,5 @@
 name: Publish Quarto dashboard
+
 on:
   workflow_dispatch:
   push:
@@ -6,30 +7,41 @@ on:
     paths:
       - "dashboard/**"
       - ".github/workflows/dashboard.yml"
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: pages
   cancel-in-progress: true
+
 jobs:
   publish:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: quarto-dev/quarto-actions/setup@v2
-      - run: quarto render dashboard/index.qmd --output index.html
+
+      - run: quarto render index.qmd
+        working-directory: dashboard
+
       - run: |
           test -s dashboard/index.html
           mkdir -p site
           cp dashboard/index.html site/index.html
+
       - uses: actions/configure-pages@v5
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+
       - id: deploy
         uses: actions/deploy-pages@v4
