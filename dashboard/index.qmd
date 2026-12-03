@@ -1,0 +1,17 @@
+---
+title: "Forecasting Monthly Texas Housing Permits"
+author: "Nijam Uddin Ahmed"
+format:
+  dashboard:
+    orientation: rows
+    scrolling: true
+    embed-resources: true
+---
+
+## Forecasts and evidence
+
+::: {.card}
+### Permit trends and forecast accuracy
+
+{{< include panel.md >}}
+:::
